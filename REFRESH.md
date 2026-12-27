@@ -1,9 +1,9 @@
-# Weekly refresh
+# Daily refresh
 This repository is public: never commit names, contacts at the user's company, buyer
 conversations, private links or business plans. The page address is in the scheduled task.
 
 1. Run `python3 -m radar.build --refresh`. If it says most requests failed, stop and report that.
-2. Search trade news from the past week for new toys, collectibles and licences, and for
+2. Search trade news since the last refresh (on Mondays, the whole past week) for new toys, collectibles and licences, and for
    changes to listed brands (distributor named, sales falling, shortages, recalls).
 3. Edit `data/brands.py` only with facts from a source you can link. Unknown rights stay
    `unknown`. Every new brand also needs a query in `data/queries.json`. Set `RESEARCHED`
@@ -15,5 +15,5 @@ conversations, private links or business plans. The page address is in the sched
 6. Commit and push to the default branch, including `data/calls.jsonl`.
 7. Near 27 March, 27 June and 27 December 2027, compare the first calls in
    `data/calls.jsonl` with what happened, and report hits and misses honestly.
-8. Report in under 150 words: what rose, what fell, new brands, who to contact.
-   If nothing important changed, say so.
+8. Report as the scheduled task says: a summary on Mondays, one or two lines on other days.
+   `data/calls.jsonl` logs calls once a week on purpose, so daily runs do not add to it.
