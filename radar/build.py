@@ -26,12 +26,13 @@ def main():
     rows = score.rank([score.score(b, counts[b["id"]]) for b in B])
     path, week = "data/calls.jsonl", day.strftime("%G-W%V")
     old = open(path).read() if os.path.exists(path) else ""
-    if f'"{week}"' not in old:
-        with open(path, "a") as f:
-            for r in rows:
+    seen = {(d["week"], d["id"]) for d in map(json.loads, old.splitlines())}
+    with open(path, "a") as f:
+        for r in rows:  # first call of the week is kept; brands added later are logged too
+            if (week, r["id"]) not in seen:
                 f.write(json.dumps({"week": week, "id": r["id"], "stage": r["stage"], "actions": r["actions"], "news": r["news"][-1]}) + "\n")
-    data = {"brands": rows, "order": score.ORDER, "backtest": json.load(open("data/backtest_2024.json"))["labubu"],
-            "updated": f"{day.day} {day:%B %Y}", "researched": f"{RESEARCHED.day} {RESEARCHED:%B %Y}", "reviews": ["27 March 2027", "27 June 2027", "27 December 2027"]}
+    data = {"brands": rows, "order": score.ORDER, "backtest": json.load(open("data/backtest_2024.json")),
+            "updated": f"{day.day} {day:%B %Y}", "researched": f"{RESEARCHED.day} {RESEARCHED:%B %Y}", "market": json.load(open("data/market.json")), "reviews": ["27 March 2027", "27 June 2027", "27 December 2027"]}
     os.makedirs("dist", exist_ok=True)
     open("dist/index.html", "w").write(open("radar/template.html").read().replace("/*DATA*/", embed(data)))
     print(len(rows), "brands;", week)

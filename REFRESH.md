@@ -3,9 +3,14 @@ This repository is public: never commit names, contacts at the user's company, b
 conversations, private links or business plans. The page address is in the scheduled task.
 
 1. Run `python3 -m radar.build --refresh`. If it says most requests failed, stop and report that.
-2. Search trade news since the last refresh (on Mondays, the whole past week) for new toys, collectibles and licences, and for
+2. The goal: spot brands early enough to become their distributor (EU, UK, USA, Israel,
+   worldwide) before anyone else. Prefer small owners who use distributors, have growing demand
+   and no named partner in those markets. Cover every toy type, not only collectibles and plush: games, trading cards, building sets,
+   crafts, preschool, audio, dolls, action figures, vehicles, outdoor and licences. On Mondays,
+   search first for the types with the fewest brands. Update `data/market.json` when newer
+   sales figures are out. Search trade news since the last refresh (on Mondays, the whole past week) for new toys, collectibles and licences, and for
    changes to listed brands (distributor named, sales falling, shortages, recalls).
-3. Edit `data/brands.py` only with facts from a source you can link. Rights are listed as EU, USA, Israel, rest of world. Unknown rights stay
+3. Edit `data/brands.py` only with facts from a source you can link. Rights are listed as EU, UK, USA, Israel, rest of world. Unknown rights stay
    `unknown`. Every new brand also needs a query in `data/queries.json`. Set `RESEARCHED`
    in `radar/build.py` to today only if every listed brand was rechecked.
 4. Run `python3 -m radar.build --refresh` again if brands were added, then

@@ -50,6 +50,27 @@ class T(unittest.TestCase):
         self.assertEqual(by["jellycat"]["ALL"], "Skip")
         self.assertNotIn("dumplings", [r["id"] for r in s.rank(rows, "US")[:5]])
 
+    def test_stage_uses_unrounded_ratio(self):
+        self.assertEqual(s.stage([68, 0, 0, 0, 0, 0, 100]), "Steady")
+        self.assertEqual(s.stage([60, 0, 0, 0, 0, 0, 90]), "Rising")
+
+    def test_list_covers_more_than_collectibles(self):
+        from data.brands import B
+        self.assertLessEqual({"Games", "Trading cards", "Building sets", "Arts, crafts and slime", "Preschool and audio"}, {b["type"] for b in B})
+
+    def test_be_first_needs_no_known_distributor_and_no_peak(self):
+        import json
+        from data.brands import B
+        n = json.load(open("data/news.json"))
+        by = {b["id"]: s.score(b, n[b["id"]]) for b in B}
+        self.assertTrue(by["dumplings"]["first"]["EU"] and by["dumplings"]["uses_partners"])
+        self.assertFalse(by["dumplings"]["first"]["US"])
+        self.assertFalse(by["dumplings"]["first"]["UK"])  # home market
+        self.assertFalse(by["magnatiles"]["first"]["US"])  # home market
+        self.assertEqual(by["boxcandiy"]["rights"]["UK"], "taken")
+        for x in ("labubu", "needoh", "jellycat", "wakuku", "relatable", "onepiece"):
+            self.assertFalse(by[x]["first"]["EU"], x)
+
     def test_page_escapes_script_closing_tag(self):
         from radar.build import embed
         self.assertNotIn("</script", embed({"n": "</script><b>"}))

@@ -1,0 +1,40 @@
+{
+ "period": "US sales, January to September 2026, compared with a year earlier",
+ "rows": [
+  [
+   "Sports cards and other toys",
+   75
+  ],
+  [
+   "Collectibles",
+   56
+  ],
+  [
+   "Games and puzzles, incl. trading cards",
+   45
+  ],
+  [
+   "Licensed toys",
+   27
+  ],
+  [
+   "All toys",
+   20
+  ]
+ ],
+ "note": "Groups overlap. In the UK all toys grew 13% over the same months. In Europe's five biggest markets all toys grew 8% to August, and licensed toys 20%.",
+ "sources": [
+  [
+   "Circana, US",
+   "https://www.circana.com/post/led-by-collectibles-fandoms-and-adult-consumers-u-s-toy-market-sales-are-up-20-circana-reports"
+  ],
+  [
+   "Circana, UK",
+   "https://www.circana.com/post/uk-toy-market-sees-fastest-growth-in-a-decade-ahead-of-christmas"
+  ],
+  [
+   "Toy Industry Journal, Europe",
+   "https://toyindustryjournal.com/"
+  ]
+ ]
+}

@@ -29,3 +29,16 @@
 {"week": "2026-W52", "id": "needoh", "stage": "Peaking", "actions": {"EU": "Watch", "US": "Watch", "IL": "Watch"}, "news": 99}
 {"week": "2026-W52", "id": "jellycat", "stage": "Steady", "actions": {"EU": "Skip", "US": "Skip", "IL": "Skip"}, "news": 81}
 {"week": "2026-W52", "id": "labubu", "stage": "Cooling", "actions": {"EU": "Skip", "US": "Skip", "IL": "Skip"}, "news": 99}
+{"week": "2026-W52", "id": "horizon", "stage": "Rising", "actions": {"EU": "Ask for rights", "US": "Ask for rights", "IL": "Ask for rights", "WW": "Ask for rights", "ALL": "Ask for rights"}, "news": 10}
+{"week": "2026-W52", "id": "onepiece", "stage": "Rising", "actions": {"EU": "Ask for rights", "US": "Ask for rights", "IL": "Ask for rights", "WW": "Ask for rights", "ALL": "Ask for rights"}, "news": 37}
+{"week": "2026-W52", "id": "magnatiles", "stage": "Rising", "actions": {"EU": "Ask for rights", "US": "Ask for rights", "IL": "Ask for rights", "WW": "Ask for rights", "ALL": "Ask for rights"}, "news": 45}
+{"week": "2026-W52", "id": "blokees", "stage": "Rising", "actions": {"EU": "Ask for rights", "US": "Ask for rights", "IL": "Ask for rights", "WW": "Ask for rights", "ALL": "Ask for rights"}, "news": 60}
+{"week": "2026-W52", "id": "yoto", "stage": "Rising", "actions": {"EU": "Ask for rights", "US": "Ask for rights", "IL": "Ask for rights", "WW": "Ask for rights", "ALL": "Ask for rights"}, "news": 49}
+{"week": "2026-W52", "id": "tonies", "stage": "Rising", "actions": {"EU": "Ask for rights", "US": "Ask for rights", "IL": "Ask for rights", "WW": "Ask for rights", "ALL": "Ask for rights"}, "news": 67}
+{"week": "2026-W52", "id": "boxcandiy", "stage": "Early", "actions": {"EU": "Ask for rights", "US": "Rights taken", "IL": "Ask for rights", "WW": "Ask for rights", "ALL": "Ask for rights"}, "news": 0}
+{"week": "2026-W52", "id": "connetix", "stage": "Early", "actions": {"EU": "Ask for rights", "US": "Ask for rights", "IL": "Ask for rights", "WW": "Ask for rights", "ALL": "Ask for rights"}, "news": 5}
+{"week": "2026-W52", "id": "tales", "stage": "Early", "actions": {"EU": "Ask for rights", "US": "Rights taken", "IL": "Ask for rights", "WW": "Ask for rights", "ALL": "Ask for rights"}, "news": 0}
+{"week": "2026-W52", "id": "guigui", "stage": "Steady", "actions": {"EU": "Ask for rights", "US": "Ask for rights", "IL": "Ask for rights", "WW": "Ask for rights", "ALL": "Ask for rights"}, "news": 14}
+{"week": "2026-W52", "id": "riftbound", "stage": "Steady", "actions": {"EU": "Ask for rights", "US": "Ask for rights", "IL": "Ask for rights", "WW": "Ask for rights", "ALL": "Ask for rights"}, "news": 100}
+{"week": "2026-W52", "id": "relatable", "stage": "Early", "actions": {"EU": "Rights taken", "US": "Ask for rights", "IL": "Ask for rights", "WW": "Ask for rights", "ALL": "Ask for rights"}, "news": 0}
+{"week": "2026-W52", "id": "talkingtom", "stage": "Early", "actions": {"EU": "Rights taken", "US": "Ask for rights", "IL": "Ask for rights", "WW": "Ask for rights", "ALL": "Ask for rights"}, "news": 1}

@@ -4,4 +4,4 @@
 - `python3 -m unittest discover -s tests` runs the tests.
 
 Changed from the plan: Google News replaced Wikipedia (rate-limited) as the momentum
-signal, and rights are tracked for EU, USA, Israel and the rest of the world.
+signal, and rights are tracked for EU, UK, USA, Israel and the rest of the world.

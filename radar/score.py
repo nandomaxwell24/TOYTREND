@@ -1,8 +1,12 @@
 """Turn news counts and sourced facts into a stage and a next step."""
+import re
 CAP, MIN = 100, 10
 RIGHTS = ("open", "licence", "partners", "unknown", "taken", "closed")
-REGIONS = ("EU", "US", "IL", "WW")  # WW = rest of world
+REGIONS = ("EU", "UK", "US", "IL", "WW")  # WW = rest of world
 ORDER = ["Contact now", "Contact, test small", "Ask for rights", "Pitch a licence", "Rights taken", "Watch", "Skip"]
+
+
+HOME = {"US": r"\bUS\b", "UK": r"\bUK\b", "EU": r"Germany|Netherlands|Dutch|France|Italy|Spain"}
 
 
 def change(counts):
@@ -21,9 +25,9 @@ def stage(counts, demand=None):
         return "No data"
     if counts[-1] < MIN:
         return "Early"
-    c = change(counts)
-    if c is None:
+    if change(counts) is None:
         return "Steady"
+    c = counts[-1] / max(counts[0], 1)  # unrounded, so 1.47 is not 1.5
     return "Rising" if c >= 1.5 else "Cooling" if c <= 0.67 else "Steady"
 
 
@@ -52,7 +56,12 @@ def score(b, counts):
     if "open" in b["rights"].values():  # an owner seeking partners is worth asking everywhere
         acts = {r: "Ask for rights" if a == "Skip" else a for r, a in acts.items()}
     acts["ALL"] = min(acts.values(), key=ORDER.index)
-    return {**b, "news": counts, "change": change(counts), "stage": st, "actions": acts}
+    # Be first: not at its peak, and no distributor known there, and not the owner's home market
+    first = {r: st in ("Rising", "Early") and (
+        b["rights"][r] == "open" or b["rights"][r] == "unknown" and not re.search(HOME.get(r, r"$^"), b["owner"])) for r in REGIONS}
+    first["ALL"] = any(first.values())
+    uses = any(v in ("open", "partners", "taken") for v in b["rights"].values())
+    return {**b, "first": first, "uses_partners": uses, "news": counts, "change": change(counts), "stage": st, "actions": acts}
 
 
 def rank(rows, region="EU"):

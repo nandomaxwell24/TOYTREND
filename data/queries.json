@@ -21,7 +21,7 @@
  "wigglitz": "\"Wigglitz\"",
  "crybaby": "\"Crybaby\" \"Pop Mart\"",
  "skullpanda": "\"Skullpanda\"",
- "onepiece": "\"One Piece\" (toy OR licensing OR merchandise)",
+ "onepiece": "\"One Piece Card Game\" OR \"One Piece TCG\"",
  "gabby": "\"Gabby's Dollhouse\" (toy OR toys OR licensing)",
  "moomin": "\"Moomin\" (toy OR plush OR licensing OR collection)",
  "sillycroc": "\"Silly Crocodile\"",
@@ -34,5 +34,17 @@
  "baddate": "\"Bad Date Bears\"",
  "nanci": "\"Rolife\" OR \"Robotime\"",
  "kewpie": "\"Kewpie\" (doll OR toy OR collectible OR licensing)",
- "footbag": "\"footbag\" OR \"hacky sack\""
+ "footbag": "\"footbag\" OR \"hacky sack\"",
+ "blokees": "\"Blokees\"",
+ "connetix": "\"Connetix\"",
+ "magnatiles": "\"Magna-Tiles\" OR \"Magnatiles\"",
+ "riftbound": "\"Riftbound\"",
+ "tales": "\"PlayMonster\" \"Tales\"",
+ "relatable": "\"Emotional Support Pals\" OR \"Relatable\" \"Character Options\"",
+ "guigui": "\"Gui Gui\" slime",
+ "horizon": "\"Horizon Group USA\"",
+ "boxcandiy": "\"Box CanDIY\"",
+ "tonies": "\"Toniebox\" OR \"tonies\"",
+ "yoto": "\"Yoto\" (player OR audio)",
+ "talkingtom": "\"Talking Tom Heroes\""
 }
