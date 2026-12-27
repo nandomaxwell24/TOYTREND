@@ -1,50 +1,46 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Toy radar</title>
-<meta name="claude:search" content="Toy trend finder for distributors. Lists rising toy brands and licences, shows how fast news coverage is growing, who owns each one, whether EU, US and Israel rights look available, and links to the company. Filter by region and toy type, save brands and copy an intro email. Bright yellow toy-shop look with blind boxes on a shelf. Also: next Labubu finder, licensing scout.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;600;700&display=swap">
+<meta name="claude:search" content="Toy trend finder for distributors. Lists rising toy brands and licences, shows how fast news coverage is growing, who owns each one, whether EU, US and Israel rights look available, and links to the company. Filter by region and toy type, save brands and copy an intro email. Clean white corporate look with a top-three summary. Also: next Labubu finder, licensing scout.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1d1024);--ink:light-dark(#24102e,#fff3e6);--sub:light-dark(#66556e,#c9b6cf);--sun:light-dark(#ffcf24,#4a2160);--sunink:light-dark(#24102e,#fff3e6);--card:light-dark(#fff,#2a1834);--line:light-dark(#e3d8e6,#49315a);--hot:light-dark(#d9264a,#ff7d92);--soft:light-dark(#fff3c4,#3a2348);--btn:light-dark(#24102e,#ffcf24);--btnink:light-dark(#fff,#24102e)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#fff;--ink:#14181d;--sub:#57606a;--line:#dfe3e7;--acc:#0b5d63;--tint:#eef5f5;--risk:#a32a1e}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Fredoka,system-ui,sans-serif;line-height:1.08;margin:0;font-weight:600}
-h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:22px}
-p{margin:0}a{color:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.2;margin:0;font-weight:600;letter-spacing:-.01em}
+h1{font-size:clamp(30px,4vw,40px)}h2{font-size:24px}h3{font-size:19px}
+p{margin:0}a{color:var(--acc)}
 .in{max-width:1180px;margin:auto;padding-inline:max(16px,3vw)}
-header{background:var(--sun);color:var(--sunink);padding-top:28px}
-header p{max-width:60ch;margin-top:8px}
-.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,3vw,40px);margin-top:26px;align-items:end}
-.box{background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;text-align:center}
-.box svg{width:min(100%,210px);display:block;margin:auto;transition:transform .2s}.box:hover svg{transform:translateY(-6px)}
-.plank{height:16px;background:#d9264a;box-shadow:0 8px 0 #a3163a}
-.labels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,3vw,40px);padding-block:18px 24px;text-align:center}
-.labels b{display:block;font-family:Fredoka;font-weight:600;font-size:clamp(15px,2vw,20px);line-height:1.15}.labels span{font-size:14px}
-.tools{padding-block:20px 6px;display:grid;gap:12px}
+header{padding-top:36px}header p{max-width:64ch;margin-top:8px;color:var(--sub)}
+.top3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:28px;border-block:1px solid var(--line)}
+.top3 button{border:0;border-radius:0;background:none;text-align:left;padding:20px 24px;font-weight:400;display:block}.top3 button+button{border-left:1px solid var(--line)}.top3 button:first-child{padding-left:0}
+.top3 b{display:block;font-size:20px;font-weight:600;line-height:1.25}.top3 span{display:block;font-size:15px;color:var(--sub);margin-top:4px}.top3 em{display:block;font-style:normal;font-weight:600;color:var(--acc);margin-top:12px;font-size:15px}
+.top3 button:hover b{color:var(--acc)}
+.tools{padding-block:28px 6px;display:grid;gap:12px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-button,select,input{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:6px 14px}
-button{cursor:pointer;font-weight:700}button[aria-pressed=true]{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
-input{flex:1 1 180px}:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+button,select,input{font:inherit;font-size:16px;min-height:44px;border-radius:6px;border:1px solid #c5cbd1;background:#fff;color:var(--ink);padding:6px 14px}
+button{cursor:pointer;font-weight:500}button[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+input{flex:1 1 180px}:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 #count{color:var(--sub);font-size:15px}
-#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px;padding-block:10px 40px}
-article{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px}
-.top{display:flex;justify-content:space-between;gap:10px}.top small{color:var(--sub);font-size:14px;display:block;margin-top:4px}
-.star{border:0;background:none;padding:0;width:44px;flex:none;font-size:15px}
-.star svg{width:26px;fill:none;stroke:var(--ink);stroke-width:2}.star[aria-pressed=true]{background:none}.star[aria-pressed=true] svg{fill:#ffcf24}
-.act{background:var(--soft);border-radius:12px;padding:10px 12px;font-weight:700;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.act.go{background:#ffcf24;color:#24102e}
-.bars{display:flex;align-items:end;gap:4px;height:46px}.bars i{flex:1;background:var(--line);border-radius:4px 4px 0 0;min-height:3px}.bars i:last-child{background:var(--hot)}
-.cap{font-size:14px;color:var(--sub);margin-top:5px}
-.rg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;font-size:14px;line-height:1.25}.rg div{border-top:3px solid var(--line);padding-top:6px}.rg .open{border-color:#ffcf24}.rg .taken,.rg .closed{border-color:var(--hot)}.rg b{display:block}
-.risk b{color:var(--hot)}
-.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}.links a,.links button{min-height:44px;display:inline-flex;align-items:center;border-radius:12px;padding:6px 14px;font-weight:700;text-decoration:none;border:2px solid var(--line);font-size:15px}.links a.main{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
-details{font-size:15px}summary{cursor:pointer;font-weight:700;padding-block:8px}details ul{margin:4px 0;padding-left:18px}details p{margin-top:6px}
-.proof{background:var(--sun);color:var(--sunink);padding-block:36px}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px;align-items:start}
-.proof .bars{height:120px;margin-top:16px}.proof .bars i{background:color-mix(in srgb,var(--sunink) 35%,transparent);display:grid;align-items:start;justify-items:center;font-style:normal;font-size:14px;font-weight:700;overflow:visible}.proof .bars i span{margin-top:-22px}.proof .bars i:nth-child(n+6){background:#d9264a}.proof .cap{color:inherit}
-.proof .bars{margin-top:40px}.proof li{margin-bottom:8px}.proof ul{padding-left:20px;margin:12px 0 0}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px;padding-block:10px 48px}
+article{border:1px solid var(--line);border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:14px;font-size:15px}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:start}.top small{color:var(--sub);font-size:14px;display:block;margin-top:4px}
+.star,.star[aria-pressed=true]{border:0;background:none;padding:0;width:44px;flex:none;margin:-10px -10px 0 0}
+.star svg{width:22px;display:block;margin:auto;fill:none;stroke:#7a838c;stroke-width:1.6}.star[aria-pressed=true] svg{fill:var(--acc);stroke:var(--acc)}
+.act{border-block:1px solid var(--line);padding:10px 0;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.act span:first-child{font-weight:600}.act span:last-child{color:var(--sub)}.act.go span:first-child{color:var(--acc)}
+.bars{display:flex;align-items:end;gap:4px;height:40px}.bars i{flex:1;background:#d3d9de;min-height:2px}.bars i:last-child{background:var(--acc)}
+.cap{font-size:14px;color:var(--sub);margin-top:6px}
+.rg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-size:14px;line-height:1.35;color:var(--sub)}.rg b{display:block;color:var(--ink);font-weight:600}.rg .open{color:var(--acc);font-weight:600}.rg .taken,.rg .closed{color:var(--risk)}
+.risk b{color:var(--risk);font-weight:600}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}.links a,.links button{min-height:44px;display:inline-flex;align-items:center;border-radius:6px;padding:6px 14px;font-weight:500;text-decoration:none;border:1px solid #c5cbd1;font-size:15px;color:var(--ink)}.links a.main{background:var(--acc);color:#fff;border-color:var(--acc)}
+details{font-size:15px}summary{cursor:pointer;font-weight:500;padding-block:8px}details ul{margin:4px 0;padding-left:18px}details p{margin-top:6px}
+.proof{border-top:1px solid var(--line);padding-block:40px 56px}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:40px;align-items:start}
+.proof .bars{height:120px;margin-top:44px}.proof .bars i{font-style:normal;font-size:14px;text-align:center}.proof .bars i span{display:block;margin-top:-24px}.proof .bars i:nth-child(n+6){background:var(--acc)}
+.proof li{margin-bottom:8px}.proof ul{padding-left:20px;margin:12px 0 0}
 #empty{padding:30px 0}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){.top3{grid-template-columns:minmax(0,1fr)}.top3 button,.top3 button:first-child{padding:14px 0}.top3 button+button{border-left:0;border-top:1px solid var(--line)}.top3 em{margin-top:4px}}
 </style></head><body>
-<header><div class="in"><h1>Toy radar</h1><p id="lead"></p><div class="shelf" id="shelf"></div></div><div class="plank"></div><div class="in labels" id="labels"></div></header>
+<header><div class="in"><h1>Toy radar</h1><p id="lead"></p><div class="top3" id="top3"></div></div></header>
 <main class="in"><div class="tools">
 <div class="row" role="group" aria-label="Where you want to sell"><span>Sell in</span><button data-r="EU">EU</button><button data-r="US">USA</button><button data-r="IL">Israel</button></div>
 <div class="row"><button data-v="next">Next Labubu candidates</button><button data-v="lic">Licences</button><button data-v="all">Everything</button><button data-v="saved">My list</button></div>
@@ -70,15 +66,13 @@ return `<article id="b-${b.id}"><div class="top"><div><h3>${E(b.name)}</h3><smal
 <div class="rg">${['EU','US','IL'].map(r=>`<div class="${b.rights[r]}"><b>${RN[r]}</b>${RT[b.rights[r]]}</div>`).join('')}</div>
 <details><summary>Sources and checks</summary><ul>${b.sources.map(([t,u])=>`<li><a href="${E(u)}">${E(t)}</a></li>`).join('')}</ul><p>Fit for discounters (our view): <b>${E(b.fit)}</b></p>${b.note?`<p>${E(b.note)}</p>`:''}<p>Google Trends: ${[['NL','Netherlands'],['DE','Germany'],['GB','UK'],['US','USA'],['IL','Israel']].map(([c,n])=>`<a href="https://trends.google.com/trends/explore?date=today%205-y&geo=${c}&q=${q}">${n}</a>`).join(', ')}</p></details>
 <div class="links"><a class="main" href="${E(b.contact||b.company||g(b))}">${b.contact?'Contact company':b.company?'Company site':'Find company'}</a><button data-m="${b.id}">Copy email</button><a href="https://www.tiktok.com/search?q=${q}">TikTok</a></div></article>`};
-const art=(i)=>{const c=[['#d9264a','#a3163a','#fff'],['#6c3bd1','#4b2499','#ffcf24'],['#00897b','#00635a','#fff']][i],t=['<path d="M72 130V88l-9-24 23 13h28l23-13-9 24v42a28 26 0 0 1-56 0z"/>','<path d="M58 132c0-34 20-62 42-68 22 6 42 34 42 68 0 16-84 16-84 0zM100 64c-4-12 6-16 8-10"/>','<circle cx="100" cy="112" r="42"/><circle cx="66" cy="76" r="15"/><circle cx="134" cy="76" r="15"/>'][i];
-return `<svg viewBox="0 0 200 210" aria-hidden="true"><path d="M30 34h118v176H30z" fill="${c[0]}"/><path d="M148 34l24-16v176l-24 16z" fill="${c[1]}"/><path d="M30 34l24-16h118l-24 16z" fill="${c[2]}"/><path d="M44 50h90v112H44z" fill="#fff" opacity=".22"/><g fill="#24102e" transform="translate(-11 0)">${t}</g><g fill="#fff"><circle cx="77" cy="106" r="6"/><circle cx="101" cy="106" r="6"/></g><text x="89" y="194" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="600" font-size="24" fill="#fff">?</text></svg>`};
 function draw(){const q=$('q').value.trim().toLowerCase(),t=$('type').value,sg=$('stage').value;
 const L=sort(D.brands.filter(b=>(st.v=='all'||st.v=='next'&&b.next||st.v=='saved'&&st.saved.includes(b.id)||st.v=='lic'&&/licence/.test(b.type+Object.values(b.rights)))&&(!q||(b.name+b.owner).toLowerCase().includes(q))&&(!t||b.type==t)&&(!sg||b.stage==sg)));
 $('list').innerHTML=L.map(card).join('');$('empty').hidden=!!L.length;$('empty').textContent=st.v=='saved'&&!st.saved.length?'Tap the star on a brand to save it here. The list stays in this browser only.':'Nothing matches. Clear the search or choose Everything.';
 $('count').textContent=`${L.length} of ${D.brands.length} brands, best openings in ${RL[st.r]} first`;
 document.querySelectorAll('[data-r]').forEach(e=>e.ariaPressed=e.dataset.r==st.r);document.querySelectorAll('[data-v]').forEach(e=>e.ariaPressed=e.dataset.v==st.v);
-const T=sort(D.brands.filter(b=>b.next)).slice(0,3);$('lead').textContent=`Find the next Labubu before the shops do. These are the three collectible or craze toys to approach first for ${RL[st.r]}.`;
-$('shelf').innerHTML=T.map((b,i)=>`<button class="box" data-go="${b.id}" aria-label="Show ${E(b.name)}">${art(i)}</button>`).join('');$('labels').innerHTML=T.map(b=>`<div><b>${E(b.name)}</b><span>${E(b.actions[st.r])}</span></div>`).join('')}
+const T=sort(D.brands.filter(b=>b.next)).slice(0,3);$('lead').textContent=`Rising toys and licences to distribute. The three collectible or craze toys to approach first for ${RL[st.r]}:`;
+$('top3').innerHTML=T.map(b=>`<button data-go="${b.id}"><b>${E(b.name)}</b><span>${E(b.type)}</span><em>${E(b.actions[st.r])}</em></button>`).join('')}
 const opt=(k,l)=>`<option value="">${l}</option>`+[...new Set(D.brands.map(b=>b[k]))].sort().map(x=>`<option>${E(x)}</option>`).join('');
 $('type').innerHTML=opt('type','All toy types');$('stage').innerHTML=opt('stage','All stages');
 $('bt').innerHTML=D.backtest.map(n=>`<i style="height:${n}%"><span>${n}</span></i>`).join('');
