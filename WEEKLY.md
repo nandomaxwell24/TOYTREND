@@ -1,0 +1,19 @@
+# Weekly refresh
+This repository is public: never commit names, contacts at the user's company, buyer
+conversations, private links or business plans. The page address is in the scheduled task.
+
+1. Run `python3 -m radar.build --refresh`. If it says most requests failed, stop and report that.
+2. Search trade news from the past week for new toys, collectibles and licences, and for
+   changes to listed brands (distributor named, sales falling, shortages, recalls).
+3. Edit `data/brands.py` only with facts from a source you can link. Unknown rights stay
+   `unknown`. Every new brand also needs a query in `data/queries.json`. Set `RESEARCHED`
+   in `radar/build.py` to today only if every listed brand was rechecked.
+4. Run `python3 -m radar.build --refresh` again if brands were added, then
+   `python3 -m unittest discover -s tests`. Do not publish if tests fail.
+5. Republish `dist/index.html` to the page named in the scheduled task, using its live version as base_version.
+   Never create a second page and never change who can see it.
+6. Commit and push to the default branch, including `data/calls.jsonl`.
+7. Near 27 March, 27 June and 27 December 2027, compare the first calls in
+   `data/calls.jsonl` with what happened, and report hits and misses honestly.
+8. Report in under 150 words: what rose, what fell, new brands, who to contact.
+   If nothing important changed, say so.

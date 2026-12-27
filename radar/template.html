@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Toy radar</title>
+<meta name="claude:search" content="Toy trend finder for distributors. Lists rising toy brands and licences, shows how fast news coverage is growing, who owns each one, whether EU, US and Israel rights look available, and links to the company. Filter by region and toy type, save brands and copy an intro email. Bright yellow toy-shop look with blind boxes on a shelf. Also: next Labubu finder, licensing scout.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d1024);--ink:light-dark(#24102e,#fff3e6);--sub:light-dark(#66556e,#c9b6cf);--sun:light-dark(#ffcf24,#4a2160);--sunink:light-dark(#24102e,#fff3e6);--card:light-dark(#fff,#2a1834);--line:light-dark(#e3d8e6,#49315a);--hot:light-dark(#d9264a,#ff7d92);--soft:light-dark(#fff3c4,#3a2348);--btn:light-dark(#24102e,#ffcf24);--btnink:light-dark(#fff,#24102e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,system-ui,sans-serif;line-height:1.08;margin:0;font-weight:600}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:22px}
+p{margin:0}a{color:inherit}
+.in{max-width:1180px;margin:auto;padding-inline:max(16px,3vw)}
+header{background:var(--sun);color:var(--sunink);padding-top:28px}
+header p{max-width:60ch;margin-top:8px}
+.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,3vw,40px);margin-top:26px;align-items:end}
+.box{background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;text-align:center}
+.box svg{width:min(100%,210px);display:block;margin:auto;transition:transform .2s}.box:hover svg{transform:translateY(-6px)}
+.plank{height:16px;background:#d9264a;box-shadow:0 8px 0 #a3163a}
+.labels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,3vw,40px);padding-block:18px 24px;text-align:center}
+.labels b{display:block;font-family:Fredoka;font-weight:600;font-size:clamp(15px,2vw,20px);line-height:1.15}.labels span{font-size:14px}
+.tools{padding-block:20px 6px;display:grid;gap:12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,select,input{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:6px 14px}
+button{cursor:pointer;font-weight:700}button[aria-pressed=true]{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+input{flex:1 1 180px}:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+#count{color:var(--sub);font-size:15px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px;padding-block:10px 40px}
+article{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.top{display:flex;justify-content:space-between;gap:10px}.top small{color:var(--sub);font-size:14px;display:block;margin-top:4px}
+.star{border:0;background:none;padding:0;width:44px;flex:none;font-size:15px}
+.star svg{width:26px;fill:none;stroke:var(--ink);stroke-width:2}.star[aria-pressed=true]{background:none}.star[aria-pressed=true] svg{fill:#ffcf24}
+.act{background:var(--soft);border-radius:12px;padding:10px 12px;font-weight:700;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.act.go{background:#ffcf24;color:#24102e}
+.bars{display:flex;align-items:end;gap:4px;height:46px}.bars i{flex:1;background:var(--line);border-radius:4px 4px 0 0;min-height:3px}.bars i:last-child{background:var(--hot)}
+.cap{font-size:14px;color:var(--sub);margin-top:5px}
+.rg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;font-size:14px;line-height:1.25}.rg div{border-top:3px solid var(--line);padding-top:6px}.rg .open{border-color:#ffcf24}.rg .taken,.rg .closed{border-color:var(--hot)}.rg b{display:block}
+.risk b{color:var(--hot)}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}.links a,.links button{min-height:44px;display:inline-flex;align-items:center;border-radius:12px;padding:6px 14px;font-weight:700;text-decoration:none;border:2px solid var(--line);font-size:15px}.links a.main{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+details{font-size:15px}summary{cursor:pointer;font-weight:700;padding-block:8px}details ul{margin:4px 0;padding-left:18px}details p{margin-top:6px}
+.proof{background:var(--sun);color:var(--sunink);padding-block:36px}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px;align-items:start}
+.proof .bars{height:120px;margin-top:16px}.proof .bars i{background:color-mix(in srgb,var(--sunink) 35%,transparent);display:grid;align-items:start;justify-items:center;font-style:normal;font-size:14px;font-weight:700;overflow:visible}.proof .bars i span{margin-top:-22px}.proof .bars i:nth-child(n+6){background:#d9264a}.proof .cap{color:inherit}
+.proof .bars{margin-top:40px}.proof li{margin-bottom:8px}.proof ul{padding-left:20px;margin:12px 0 0}
+#empty{padding:30px 0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><div class="in"><h1>Toy radar</h1><p id="lead"></p><div class="shelf" id="shelf"></div></div><div class="plank"></div><div class="in labels" id="labels"></div></header>
+<main class="in"><div class="tools">
+<div class="row" role="group" aria-label="Where you want to sell"><span>Sell in</span><button data-r="EU">EU</button><button data-r="US">USA</button><button data-r="IL">Israel</button></div>
+<div class="row"><button data-v="next">Next Labubu candidates</button><button data-v="lic">Licences</button><button data-v="all">Everything</button><button data-v="saved">My list</button></div>
+<div class="row"><input id="q" type="search" placeholder="Search brand or company" aria-label="Search brand or company"><select id="type" aria-label="Toy type"></select><select id="stage" aria-label="Stage"></select></div>
+<p id="count" aria-live="polite"></p></div><div id="list"></div><p id="empty" hidden>Nothing matches. Clear the search or choose Everything.</p></main>
+<section class="proof"><div class="in two"><div><h2>Would it have caught Labubu?</h2><p style="margin-top:10px">Yes, in this one test. By December 2024 its coverage had tripled in a year, about six months before resale prices peaked. That is encouraging, not proof: we chose these brands knowing what happened later.</p><div class="bars" id="bt"></div><p class="cap">News articles about Labubu per 60 days, November 2023 to December 2024</p></div>
+<div><h2>How to read it</h2><ul><li><b>Rising:</b> at least 1.5 times the news of the same season last year, or strong reported business.</li><li><b>Early:</b> fewer than 10 articles in the last 60 days. Highest upside, least proof.</li><li><b>Peaking or cooling:</b> based on reported shortages or falling sales, or shrinking coverage.</li><li><b>Not found yet</b> means we found no rights information, not that they are free. Always ask.</li><li>News shows attention, not sales. Use the Google Trends and TikTok links to check real interest.</li><li>Counts stop at 100. Facts come from summaries of the linked articles, so read the source before you sign anything.</li></ul><p style="margin-top:12px" id="dates"></p></div></div></section>
+<script type="application/json" id="d">/*DATA*/</script>
+<script>{
+const D=JSON.parse(document.getElementById('d').textContent),$=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const O=D.order,SO=['Rising','Early','Steady','Peaking','Cooling','No data'],RN={EU:'EU',US:'USA',IL:'Israel'},RL={EU:'the EU',US:'the USA',IL:'Israel'},RT={open:'Owner wants partners',licence:'Sold by licence',partners:'Has some partners',unknown:'Not found yet',taken:'Partner in place',closed:'Closed'};
+let st={r:'EU',v:'next',saved:[]};try{Object.assign(st,JSON.parse(localStorage.getItem('toyradar')||'{}'))}catch{}
+const keep=()=>{try{localStorage.setItem('toyradar',JSON.stringify(st))}catch{}};
+const sort=a=>[...a].sort((x,y)=>O.indexOf(x.actions[st.r])-O.indexOf(y.actions[st.r])||SO.indexOf(x.stage)-SO.indexOf(y.stage)||(y.change||0)-(x.change||0));
+const g=(b)=>'https://www.google.com/search?q='+encodeURIComponent(b.name+' toy '+b.owner.split(/[,(;]/)[0]+' distributor contact');
+const mail=b=>`Subject: Distribution of ${b.name} in ${RL[st.r]}\n\nHello,\n\nWe are interested in ${/licence/i.test(b.type)||b.rights[st.r]=='licence'?'a licence for':'distributing'} ${b.name} in ${RL[st.r]}.\n\nCould you tell us:\n1. Is ${RL[st.r]} available, and is it exclusive?\n2. What are your minimum order, trade prices and lead time?\n3. Do you allow sales to value retailers?\n4. Can you share safety test reports for this market?\n5. Can you share repeat-sales figures from an existing market?\n\nWe would like to start with a small test order.\n\nKind regards,\nName: \nCompany: \nWebsite: `;
+const cap=(b)=>b.news.at(-1)==null?'No news data':`${b.news.at(-1)>=95?'About 100 or more':b.news.at(-1)} articles in the last 60 days`+(b.change?b.news[0]<5?`, up from ${b.news[0]} a year ago`:`, ${b.change} times last year`:`, ${b.news[0]>=95?'about 100 or more':b.news[0]} a year ago`);
+const card=b=>{const a=b.actions[st.r],m=Math.max(10,...b.news.map(n=>n||0)),s=st.saved.includes(b.id),q=encodeURIComponent(b.name.replace(/ \(.*| by .*/,''));
+return `<article id="b-${b.id}"><div class="top"><div><h3>${E(b.name)}</h3><small>${E(b.type)}<br>${E(b.owner)}</small></div><button class="star" data-s="${b.id}" aria-pressed="${s}" aria-label="Save ${E(b.name)}"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.4 1.2 6.3L12 17.2 6.400 20.300l1.200-6.300L3 9.600l6.300-.8z"/></svg></button></div>
+<div class="act ${O.indexOf(a)<2?'go':''}"><span>${E(a)}</span><span>${E(b.stage)}</span></div>
+<div><div class="bars" aria-hidden="true">${b.news.map(n=>`<i style="height:${(n||0)/m*100}%"></i>`).join('')}</div><p class="cap">${cap(b)}</p></div>
+<p>${E(b.why)}</p><p class="risk"><b>Watch out:</b> ${E(b.risk)}</p>
+<div class="rg">${['EU','US','IL'].map(r=>`<div class="${b.rights[r]}"><b>${RN[r]}</b>${RT[b.rights[r]]}</div>`).join('')}</div>
+<details><summary>Sources and checks</summary><ul>${b.sources.map(([t,u])=>`<li><a href="${E(u)}">${E(t)}</a></li>`).join('')}</ul><p>Fit for discounters (our view): <b>${E(b.fit)}</b></p>${b.note?`<p>${E(b.note)}</p>`:''}<p>Google Trends: ${[['NL','Netherlands'],['DE','Germany'],['GB','UK'],['US','USA'],['IL','Israel']].map(([c,n])=>`<a href="https://trends.google.com/trends/explore?date=today%205-y&geo=${c}&q=${q}">${n}</a>`).join(', ')}</p></details>
+<div class="links"><a class="main" href="${E(b.contact||b.company||g(b))}">${b.contact?'Contact company':b.company?'Company site':'Find company'}</a><button data-m="${b.id}">Copy email</button><a href="https://www.tiktok.com/search?q=${q}">TikTok</a></div></article>`};
+const art=(i)=>{const c=[['#d9264a','#a3163a','#fff'],['#6c3bd1','#4b2499','#ffcf24'],['#00897b','#00635a','#fff']][i],t=['<path d="M72 130V88l-9-24 23 13h28l23-13-9 24v42a28 26 0 0 1-56 0z"/>','<path d="M58 132c0-34 20-62 42-68 22 6 42 34 42 68 0 16-84 16-84 0zM100 64c-4-12 6-16 8-10"/>','<circle cx="100" cy="112" r="42"/><circle cx="66" cy="76" r="15"/><circle cx="134" cy="76" r="15"/>'][i];
+return `<svg viewBox="0 0 200 210" aria-hidden="true"><path d="M30 34h118v176H30z" fill="${c[0]}"/><path d="M148 34l24-16v176l-24 16z" fill="${c[1]}"/><path d="M30 34l24-16h118l-24 16z" fill="${c[2]}"/><path d="M44 50h90v112H44z" fill="#fff" opacity=".22"/><g fill="#24102e" transform="translate(-11 0)">${t}</g><g fill="#fff"><circle cx="77" cy="106" r="6"/><circle cx="101" cy="106" r="6"/></g><text x="89" y="194" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="600" font-size="24" fill="#fff">?</text></svg>`};
+function draw(){const q=$('q').value.trim().toLowerCase(),t=$('type').value,sg=$('stage').value;
+const L=sort(D.brands.filter(b=>(st.v=='all'||st.v=='next'&&b.next||st.v=='saved'&&st.saved.includes(b.id)||st.v=='lic'&&/licence/.test(b.type+Object.values(b.rights)))&&(!q||(b.name+b.owner).toLowerCase().includes(q))&&(!t||b.type==t)&&(!sg||b.stage==sg)));
+$('list').innerHTML=L.map(card).join('');$('empty').hidden=!!L.length;$('empty').textContent=st.v=='saved'&&!st.saved.length?'Tap the star on a brand to save it here. The list stays in this browser only.':'Nothing matches. Clear the search or choose Everything.';
+$('count').textContent=`${L.length} of ${D.brands.length} brands, best openings in ${RL[st.r]} first`;
+document.querySelectorAll('[data-r]').forEach(e=>e.ariaPressed=e.dataset.r==st.r);document.querySelectorAll('[data-v]').forEach(e=>e.ariaPressed=e.dataset.v==st.v);
+const T=sort(D.brands.filter(b=>b.next)).slice(0,3);$('lead').textContent=`Find the next Labubu before the shops do. These are the three collectible or craze toys to approach first for ${RL[st.r]}.`;
+$('shelf').innerHTML=T.map((b,i)=>`<button class="box" data-go="${b.id}" aria-label="Show ${E(b.name)}">${art(i)}</button>`).join('');$('labels').innerHTML=T.map(b=>`<div><b>${E(b.name)}</b><span>${E(b.actions[st.r])}</span></div>`).join('')}
+const opt=(k,l)=>`<option value="">${l}</option>`+[...new Set(D.brands.map(b=>b[k]))].sort().map(x=>`<option>${E(x)}</option>`).join('');
+$('type').innerHTML=opt('type','All toy types');$('stage').innerHTML=opt('stage','All stages');
+$('bt').innerHTML=D.backtest.map(n=>`<i style="height:${n}%"><span>${n}</span></i>`).join('');
+$('dates').textContent=`News counted ${D.updated}. Brand facts and rights last researched ${D.researched}. These calls are saved, and are due to be checked against what happened on ${D.reviews.join(', ')}.`;
+document.addEventListener('input',e=>{if(['q','type','stage'].includes(e.target.id))draw()});
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.r){st.r=d.r;keep();draw()}else if(d.v){st.v=d.v;keep();draw()}else if(d.s){st.saved=st.saved.includes(d.s)?st.saved.filter(x=>x!=d.s):[...st.saved,d.s];keep();b.ariaPressed=st.saved.includes(d.s);if(st.v=='saved')draw()}
+else if(d.go){st.v='next';$('q').value=$('type').value=$('stage').value='';draw();$('b-'+d.go).scrollIntoView({block:'start'})}
+else if(d.m){const m=mail(D.brands.find(x=>x.id==d.m));try{await navigator.clipboard.writeText(m);b.textContent='Copied'}catch{const p=document.createElement('textarea');p.value=m;p.rows=10;p.style.width='100%';b.closest('article').append(p);p.select()}}});
+draw()}</script></body></html>
