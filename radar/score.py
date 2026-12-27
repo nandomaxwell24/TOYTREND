@@ -1,6 +1,7 @@
 """Turn news counts and sourced facts into a stage and a next step."""
 CAP, MIN = 100, 10
 RIGHTS = ("open", "licence", "partners", "unknown", "taken", "closed")
+REGIONS = ("EU", "US", "IL", "WW")  # WW = rest of world
 ORDER = ["Contact now", "Contact, test small", "Ask for rights", "Pitch a licence", "Rights taken", "Watch", "Skip"]
 
 
@@ -47,9 +48,10 @@ def score(b, counts):
     if not all(u.startswith("https://") or u.startswith("http://") for _, u in b["sources"]):
         raise ValueError(f"{b['id']}: bad source")
     st = stage(counts, b.get("demand"))
-    acts = {r: action(b["rights"][r], st) for r in ("EU", "US", "IL")}
+    acts = {r: action(b["rights"][r], st) for r in REGIONS}
     if "open" in b["rights"].values():  # an owner seeking partners is worth asking everywhere
         acts = {r: "Ask for rights" if a == "Skip" else a for r, a in acts.items()}
+    acts["ALL"] = min(acts.values(), key=ORDER.index)
     return {**b, "news": counts, "change": change(counts), "stage": st, "actions": acts}
 
 

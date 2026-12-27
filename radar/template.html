@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Toy radar</title>
-<meta name="claude:search" content="Toy trend finder for distributors. Lists rising toy brands and licences, shows how fast news coverage is growing, who owns each one, whether EU, US and Israel rights look available, and links to the company. Filter by region and toy type, save brands and copy an intro email. Clean white corporate look with a top-three summary. Also: next Labubu finder, licensing scout.">
+<meta name="claude:search" content="Toy trend finder for distributors. Lists rising toy brands and licences, shows how fast news coverage is growing, who owns each one, whether rights look available in the EU, US, Israel and rest of world, and links to the company. Filter by region and toy type, save brands and copy an intro email. Clean white corporate look with a top-three summary. Also: next Labubu finder, licensing scout.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
 <style>
 :root{color-scheme:light;--bg:#fff;--ink:#14181d;--sub:#57606a;--line:#dfe3e7;--acc:#0b5d63;--tint:#eef5f5;--risk:#a32a1e}
@@ -27,10 +27,10 @@ article{border:1px solid var(--line);border-radius:8px;padding:20px;display:flex
 .top{display:flex;justify-content:space-between;gap:10px;align-items:start}.top small{color:var(--sub);font-size:14px;display:block;margin-top:4px}
 .star,.star[aria-pressed=true]{border:0;background:none;padding:0;width:44px;flex:none;margin:-10px -10px 0 0}
 .star svg{width:22px;display:block;margin:auto;fill:none;stroke:#7a838c;stroke-width:1.6}.star[aria-pressed=true] svg{fill:var(--acc);stroke:var(--acc)}
-.act{border-block:1px solid var(--line);padding:10px 0;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.act span:first-child{font-weight:600}.act span:last-child{color:var(--sub)}.act.go span:first-child{color:var(--acc)}
+.act{border-block:1px solid var(--line);padding:10px 0;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.act span:first-child{font-weight:600}.act span:last-child{color:var(--sub)}.act small{flex-basis:100%;font-size:14px;color:var(--sub)}.act.go span:first-child{color:var(--acc)}
 .bars{display:flex;align-items:end;gap:4px;height:40px}.bars i{flex:1;background:#d3d9de;min-height:2px}.bars i:last-child{background:var(--acc)}
 .cap{font-size:14px;color:var(--sub);margin-top:6px}
-.rg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-size:14px;line-height:1.35;color:var(--sub)}.rg b{display:block;color:var(--ink);font-weight:600}.rg .open{color:var(--acc);font-weight:600}.rg .taken,.rg .closed{color:var(--risk)}
+.rg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;font-size:14px;line-height:1.35;color:var(--sub)}.rg b{display:block;color:var(--ink);font-weight:600}.rg .open{color:var(--acc);font-weight:600}.rg .taken,.rg .closed{color:var(--risk)}
 .risk b{color:var(--risk);font-weight:600}
 .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}.links a,.links button{min-height:44px;display:inline-flex;align-items:center;border-radius:6px;padding:6px 14px;font-weight:500;text-decoration:none;border:1px solid #c5cbd1;font-size:15px;color:var(--ink)}.links a.main{background:var(--acc);color:#fff;border-color:var(--acc)}
 details{font-size:15px}summary{cursor:pointer;font-weight:500;padding-block:8px}details ul{margin:4px 0;padding-left:18px}details p{margin-top:6px}
@@ -42,7 +42,7 @@ details{font-size:15px}summary{cursor:pointer;font-weight:500;padding-block:8px}
 </style></head><body>
 <header><div class="in"><h1>Toy radar</h1><p id="lead"></p><div class="top3" id="top3"></div></div></header>
 <main class="in"><div class="tools">
-<div class="row" role="group" aria-label="Where you want to sell"><span>Sell in</span><button data-r="EU">EU</button><button data-r="US">USA</button><button data-r="IL">Israel</button></div>
+<div class="row" role="group" aria-label="Where you want to sell"><span>Sell in</span><button data-r="EU">EU</button><button data-r="US">USA</button><button data-r="IL">Israel</button><button data-r="ALL">Worldwide</button></div>
 <div class="row"><button data-v="next">Next Labubu candidates</button><button data-v="lic">Licences</button><button data-v="all">Everything</button><button data-v="saved">My list</button></div>
 <div class="row"><input id="q" type="search" placeholder="Search brand or company" aria-label="Search brand or company"><select id="type" aria-label="Toy type"></select><select id="stage" aria-label="Stage"></select></div>
 <p id="count" aria-live="polite"></p></div><div id="list"></div><p id="empty" hidden>Nothing matches. Clear the search or choose Everything.</p></main>
@@ -51,19 +51,20 @@ details{font-size:15px}summary{cursor:pointer;font-weight:500;padding-block:8px}
 <script type="application/json" id="d">/*DATA*/</script>
 <script>{
 const D=JSON.parse(document.getElementById('d').textContent),$=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
-const O=D.order,SO=['Rising','Early','Steady','Peaking','Cooling','No data'],RN={EU:'EU',US:'USA',IL:'Israel'},RL={EU:'the EU',US:'the USA',IL:'Israel'},RT={open:'Owner wants partners',licence:'Sold by licence',partners:'Has some partners',unknown:'Not found yet',taken:'Partner in place',closed:'Closed'};
+const O=D.order,SO=['Rising','Early','Steady','Peaking','Cooling','No data'],RN={EU:'EU',US:'USA',IL:'Israel',WW:'Rest of world'},RL={EU:'the EU',US:'the USA',IL:'Israel',ALL:'any market'},RT={open:'Owner wants partners',licence:'Sold by licence',partners:'Has some partners',unknown:'Not found yet',taken:'Partner in place',closed:'Closed'};
 let st={r:'EU',v:'next',saved:[]};try{Object.assign(st,JSON.parse(localStorage.getItem('toyradar')||'{}'))}catch{}
 const keep=()=>{try{localStorage.setItem('toyradar',JSON.stringify(st))}catch{}};
 const sort=a=>[...a].sort((x,y)=>O.indexOf(x.actions[st.r])-O.indexOf(y.actions[st.r])||SO.indexOf(x.stage)-SO.indexOf(y.stage)||(y.change||0)-(x.change||0));
+const where=b=>Object.keys(RN).filter(r=>b.actions[r]==b.actions.ALL).map(r=>RN[r]).join(', ');
 const g=(b)=>'https://www.google.com/search?q='+encodeURIComponent(b.name+' toy '+b.owner.split(/[,(;]/)[0]+' distributor contact');
-const mail=b=>`Subject: Distribution of ${b.name} in ${RL[st.r]}\n\nHello,\n\nWe are interested in ${/licence/i.test(b.type)||b.rights[st.r]=='licence'?'a licence for':'distributing'} ${b.name} in ${RL[st.r]}.\n\nCould you tell us:\n1. Is ${RL[st.r]} available, and is it exclusive?\n2. What are your minimum order, trade prices and lead time?\n3. Do you allow sales to value retailers?\n4. Can you share safety test reports for this market?\n5. Can you share repeat-sales figures from an existing market?\n\nWe would like to start with a small test order.\n\nKind regards,\nName: \nCompany: \nWebsite: `;
+const mail=b=>`Subject: Distribution of ${b.name}${st.r=='ALL'?'':` in ${RL[st.r]}`}\n\nHello,\n\nWe are interested in ${/licence/i.test(b.type)||b.rights[st.r]=='licence'?'a licence for':'distributing'} ${b.name}${st.r=='ALL'?' internationally':` in ${RL[st.r]}`}.\n\nCould you tell us:\n1. ${st.r=='ALL'?'Which countries are still available, and are they':`Is ${RL[st.r]} available, and is it`} exclusive?\n2. What are your minimum order, trade prices and lead time?\n3. Do you allow sales to value retailers?\n4. Can you share safety test reports for this market?\n5. Can you share repeat-sales figures from an existing market?\n\nWe would like to start with a small test order.\n\nKind regards,\nName: \nCompany: \nWebsite: `;
 const cap=(b)=>b.news.at(-1)==null?'No news data':`${b.news.at(-1)>=95?'About 100 or more':b.news.at(-1)} articles in the last 60 days`+(b.change?b.news[0]<5?`, up from ${b.news[0]} a year ago`:`, ${b.change} times last year`:`, ${b.news[0]>=95?'about 100 or more':b.news[0]} a year ago`);
 const card=b=>{const a=b.actions[st.r],m=Math.max(10,...b.news.map(n=>n||0)),s=st.saved.includes(b.id),q=encodeURIComponent(b.name.replace(/ \(.*| by .*/,''));
 return `<article id="b-${b.id}"><div class="top"><div><h3>${E(b.name)}</h3><small>${E(b.type)}<br>${E(b.owner)}</small></div><button class="star" data-s="${b.id}" aria-pressed="${s}" aria-label="Save ${E(b.name)}"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.4 1.2 6.3L12 17.2 6.400 20.300l1.200-6.300L3 9.600l6.300-.8z"/></svg></button></div>
-<div class="act ${O.indexOf(a)<2?'go':''}"><span>${E(a)}</span><span>${E(b.stage)}</span></div>
+<div class="act ${O.indexOf(a)<2?'go':''}"><span>${E(a)}</span><span>${E(b.stage)}</span>${st.r=='ALL'&&a!='Skip'?`<small>Best in: ${where(b)}</small>`:''}</div>
 <div><div class="bars" aria-hidden="true">${b.news.map(n=>`<i style="height:${(n||0)/m*100}%"></i>`).join('')}</div><p class="cap">${cap(b)}</p></div>
 <p>${E(b.why)}</p><p class="risk"><b>Watch out:</b> ${E(b.risk)}</p>
-<div class="rg">${['EU','US','IL'].map(r=>`<div class="${b.rights[r]}"><b>${RN[r]}</b>${RT[b.rights[r]]}</div>`).join('')}</div>
+<div class="rg">${Object.keys(RN).map(r=>`<div class="${b.rights[r]}"><b>${RN[r]}</b>${RT[b.rights[r]]}</div>`).join('')}</div>
 <details><summary>Sources and checks</summary><ul>${b.sources.map(([t,u])=>`<li><a href="${E(u)}">${E(t)}</a></li>`).join('')}</ul><p>Fit for discounters (our view): <b>${E(b.fit)}</b></p>${b.note?`<p>${E(b.note)}</p>`:''}<p>Google Trends: ${[['NL','Netherlands'],['DE','Germany'],['GB','UK'],['US','USA'],['IL','Israel']].map(([c,n])=>`<a href="https://trends.google.com/trends/explore?date=today%205-y&geo=${c}&q=${q}">${n}</a>`).join(', ')}</p></details>
 <div class="links"><a class="main" href="${E(b.contact||b.company||g(b))}">${b.contact?'Contact company':b.company?'Company site':'Find company'}</a><button data-m="${b.id}">Copy email</button><a href="https://www.tiktok.com/search?q=${q}">TikTok</a></div></article>`};
 function draw(){const q=$('q').value.trim().toLowerCase(),t=$('type').value,sg=$('stage').value;
@@ -72,7 +73,7 @@ $('list').innerHTML=L.map(card).join('');$('empty').hidden=!!L.length;$('empty')
 $('count').textContent=`${L.length} of ${D.brands.length} brands, best openings in ${RL[st.r]} first`;
 document.querySelectorAll('[data-r]').forEach(e=>e.ariaPressed=e.dataset.r==st.r);document.querySelectorAll('[data-v]').forEach(e=>e.ariaPressed=e.dataset.v==st.v);
 const T=sort(D.brands.filter(b=>b.next)).slice(0,3);$('lead').textContent=`Rising toys and licences to distribute. The three collectible or craze toys to approach first for ${RL[st.r]}:`;
-$('top3').innerHTML=T.map(b=>`<button data-go="${b.id}"><b>${E(b.name)}</b><span>${E(b.type)}</span><em>${E(b.actions[st.r])}</em></button>`).join('')}
+$('top3').innerHTML=T.map(b=>`<button data-go="${b.id}"><b>${E(b.name)}</b><span>${E(b.type)}</span><em>${E(b.actions[st.r])}</em>${st.r=='ALL'?`<span>${where(b)}</span>`:''}</button>`).join('')}
 const opt=(k,l)=>`<option value="">${l}</option>`+[...new Set(D.brands.map(b=>b[k]))].sort().map(x=>`<option>${E(x)}</option>`).join('');
 $('type').innerHTML=opt('type','All toy types');$('stage').innerHTML=opt('stage','All stages');
 $('bt').innerHTML=D.backtest.map(n=>`<i style="height:${n}%"><span>${n}</span></i>`).join('');

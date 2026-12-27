@@ -44,6 +44,10 @@ class T(unittest.TestCase):
         rows = [s.score(b, n[b["id"]]) for b in B]
         self.assertEqual(len({r["id"] for r in rows}), len(rows))
         self.assertEqual(s.rank(rows, "EU")[0]["id"], "maebee")
+        self.assertTrue(all(set(r["rights"]) == set(s.REGIONS) for r in rows))
+        by = {r["id"]: r["actions"] for r in rows}
+        self.assertEqual((by["dumplings"]["US"], by["dumplings"]["ALL"]), ("Rights taken", "Ask for rights"))
+        self.assertEqual(by["jellycat"]["ALL"], "Skip")
         self.assertNotIn("dumplings", [r["id"] for r in s.rank(rows, "US")[:5]])
 
     def test_page_escapes_script_closing_tag(self):
