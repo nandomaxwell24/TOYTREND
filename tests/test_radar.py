@@ -43,7 +43,8 @@ class T(unittest.TestCase):
         n = json.load(open("data/news.json"))
         rows = [s.score(b, n[b["id"]]) for b in B]
         self.assertEqual(len({r["id"] for r in rows}), len(rows))
-        self.assertEqual(s.rank(rows, "EU")[0]["id"], "maebee")
+        top = s.rank(rows, "EU")[0]
+        self.assertEqual((top["actions"]["EU"], top["rights"]["EU"]), ("Contact now", "open"))
         self.assertTrue(all(set(r["rights"]) == set(s.REGIONS) for r in rows))
         by = {r["id"]: r["actions"] for r in rows}
         self.assertEqual((by["dumplings"]["US"], by["dumplings"]["ALL"]), ("Rights taken", "Ask for rights"))

@@ -11,7 +11,7 @@ def embed(o):
 
 
 def main():
-    day = RESEARCHED
+    day = dt.date.fromisoformat(open("data/counted.txt").read().strip())
     counts = json.load(open("data/news.json"))
     if "--refresh" in sys.argv:
         day = dt.date.today()
@@ -23,6 +23,7 @@ def main():
         # a failed source keeps the last good series
         counts.update({k: v for k, v in new.items() if None not in v})
         json.dump(counts, open("data/news.json", "w"))
+        open("data/counted.txt", "w").write(day.isoformat())
     rows = score.rank([score.score(b, counts[b["id"]]) for b in B])
     path, week = "data/calls.jsonl", day.strftime("%G-W%V")
     old = open(path).read() if os.path.exists(path) else ""
