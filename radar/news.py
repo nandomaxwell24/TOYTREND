@@ -41,7 +41,7 @@ def collect(queries, today, fetch=fetch, pause=0.4):
         return bid, None
     jobs = [(b, q, w) for b, q in queries.items() for w in windows(today)]
     out = {b: [] for b in queries}
-    with ThreadPoolExecutor(4) as ex:
+    with ThreadPoolExecutor(6) as ex:
         for bid, n in ex.map(one, jobs):
             out[bid].append(n)
     return out
